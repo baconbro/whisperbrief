@@ -1,0 +1,38 @@
+# whisperbrief configuration
+# Copy to ~/.config/whisperbrief/config.toml (auto-created on first run if missing).
+
+[output]
+vault_path = "~/Obsidian/Vault/Meetings"
+filename_template = "{date}-{time}-{title_slug}.md"
+
+[audio]
+sample_rate = 16000
+chunk_seconds = 30
+device = "default"
+
+[stt]
+# "auto" picks mlx-whisper on Apple Silicon, faster-whisper otherwise,
+# whisper.cpp as last resort. Override to one of:
+#   "mlx" | "faster_whisper" | "whisper_cpp"
+backend = "auto"
+model = "large-v3-turbo"
+compute_type = "auto"
+
+[llm]
+backend = "ollama"
+host = "http://localhost:11434"
+rolling_model = "gemma3:12b"
+final_model = "gemma3:12b"
+
+[ui]
+mode = "cli"
+hotkey = ""
+
+[summarizer]
+chunks_per_anchor_update = 2
+recent_context_chunks = 6
+consolidation_every_n_iters = 10
+ollama_down_grace_seconds = 300
+long_meeting_threshold_seconds = 3600
+segment_seconds = 1200
+segment_overlap_seconds = 120
